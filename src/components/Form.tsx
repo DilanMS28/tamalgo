@@ -51,8 +51,14 @@ export default function form() {
                     inputMode="numeric"
                     id="amount"
                     placeholder="Ej. 5"
-                    min={1}
-                    {...register("amount", { valueAsNumber: true, required: "La cantidad de piñas es obligatoria", min: { value: 1, message: "Cantidad mayor a 0" } })}
+                    min={0}
+                    defaultValue={0}
+                    {...register("amount", { 
+                        valueAsNumber: true, 
+                        required: "La cantidad de piñas es obligatoria", 
+                        min: { value: 0, message: "Cantidad mayor o igual a 0" },
+                        setValueAs: value => value === "" || value === undefined ? 0 : value
+                     })}
                     className="border border-slate-300 p-2 rounded-lg" />
                 {errors.amount && (<Error>{errors.amount?.message}</Error>)}
             </div>
@@ -68,7 +74,7 @@ export default function form() {
                     defaultValue={0}
                     {...register("amountSpicy", {
                         valueAsNumber: true,
-                        min: { value: 0, message: "Cantidad mayor a cero" },
+                        min: { value: 0, message: "Cantidad mayor a cero o igual a 0" },
                         setValueAs: value => value === "" || value === undefined ? 0 : value
                     })}
                     className="border border-slate-300 p-2 rounded-lg" />
