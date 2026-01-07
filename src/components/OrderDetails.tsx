@@ -1,0 +1,32 @@
+import { useMemo } from "react";
+import type { Order } from "../types";
+import { formatCurrency } from "../helpers";
+
+type OrderDetailsProps = {
+    order: Order
+}
+
+export default function OrderDetails({ order }: OrderDetailsProps) {
+
+    const totalPay = useMemo(() => (order.amount+order.amountSpicy)*1200, [order])
+
+    return (
+        <div className="flex items-center justify-between bg-white shadow-lg p-5 w-full border-b border-gray-200 gap-5">
+            <div className="flex justify-between items-center gap-4">
+                <div className="">
+                    <div className="flex items-center justify-center rounded-full bg-lime-600 border-gray-50 w-[80px] h-[80px]">
+                        <i className="bi bi-box-seam text-white text-4xl font-black"></i>
+                    </div>
+                </div>
+                <div className="flex-1 space-y-2">
+                    <p className="font-black text-lg">{order.name}</p>
+                    <p className="text-lg">Cantidad: <span className="font-black"> {order.amount} </span></p>
+                    <p className="text-lg">Cantidad con chile: <span className="font-black"> {order.amountSpicy} </span> </p>
+                </div>
+            </div>
+            <div className="">
+            <p className="font-black text-xl">{formatCurrency(totalPay)}</p>
+            </div>
+        </div>
+    )
+}
