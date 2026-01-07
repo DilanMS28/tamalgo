@@ -2,15 +2,30 @@ import { useForm } from "react-hook-form"
 import type { DraftOrder, Order } from "../types";
 import Error from "./Error";
 import { useOrderStore } from "../store/store";
+import { useEffect } from "react";
 
 export default function form() {
 
-    const { addOrder } = useOrderStore()
+    const { addOrder, activeId, orders, updateOrder } = useOrderStore()
 
-    const { register, handleSubmit, formState: { errors }, reset } = useForm<Order>();
+    const { register, handleSubmit, formState: { errors }, reset, setValue } = useForm<Order>();
+
+    useEffect(() => {
+        if (activeId) {
+            const activeOrder = orders.filter(order => order.id === activeId)[0];
+            console.log(activeOrder)
+            setValue("name", activeOrder.name);
+            setValue("amount", activeOrder.amount);
+            setValue("amountSpicy", activeOrder.amountSpicy);
+        }
+    }, [activeId])
 
     const registerOrder = (data: DraftOrder) => {
-        addOrder(data);
+        if(activeId){
+            updateOrder(data);
+        }else{
+            addOrder(data);
+        }
         reset(); //reiniciar el formulario
     }
 
@@ -51,16 +66,16 @@ export default function form() {
                     placeholder="Ej. 2"
                     min={0}
                     defaultValue={0}
-                    {...register("amountSpicy", { 
-                        valueAsNumber: true, 
-                        min: { value: 0, message: "Cantidad mayor a cero" }, 
+                    {...register("amountSpicy", {
+                        valueAsNumber: true,
+                        min: { value: 0, message: "Cantidad mayor a cero" },
                         setValueAs: value => value === "" || value === undefined ? 0 : value
                     })}
                     className="border border-slate-300 p-2 rounded-lg" />
             </div>
 
-            <input 
-                type="submit" 
+            <input
+                type="submit"
                 value={"Agregar pedido"}
                 className="disabled:opacity-10 bg-gray-400 hover:bg-gray-500 w-full p-4 font-bold uppercase text-white cursor-pointer rounded"
             />

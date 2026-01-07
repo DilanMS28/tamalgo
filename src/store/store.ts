@@ -5,7 +5,10 @@ import { devtools } from "zustand/middleware";
 
 type OrderState = {
   orders: Order[];
+  activeId: Order["id"];
   addOrder: (data: DraftOrder) => void;
+  getOrderById: (id: Order["id"]) => void;
+  updateOrder: (data: DraftOrder) => void;
 };
 
 const createOrder = (order: DraftOrder): Order => {
@@ -18,11 +21,26 @@ const createOrder = (order: DraftOrder): Order => {
 export const useOrderStore = create<OrderState>()(
   devtools((set) => ({
     orders: [],
+    activeId: "",
     addOrder: (data) => {
       const newOrder = createOrder(data);
       set((state) => ({
         orders: [...state.orders, newOrder],
       }));
     },
+
+    getOrderById: (id) => {
+      set(() => ({
+        activeId: id,
+      }));
+    },
+
+    updateOrder: (data) => {
+        set((state) => ({
+            orders: state.orders.map((order) => order.id === state.activeId ? {id: state.activeId, ...data} : order),
+            activeId:"",
+        }))
+    },
+
   }))
 );

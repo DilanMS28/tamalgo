@@ -3,6 +3,7 @@ import type { Order } from "../types";
 import { formatCurrency } from "../helpers";
 import { LeadingActions, SwipeableList, SwipeableListItem, SwipeAction, TrailingActions } from "react-swipeable-list";
 import 'react-swipeable-list/dist/styles.css';
+import { useOrderStore } from "../store/store";
 
 
 type OrderDetailsProps = {
@@ -11,11 +12,13 @@ type OrderDetailsProps = {
 
 export default function OrderDetails({ order }: OrderDetailsProps) {
 
+    const getOrderById = useOrderStore(state => state.getOrderById)
+
     const totalPay = useMemo(() => (order.amount + order.amountSpicy) * 1200, [order]);
 
     const leadingActions = () => (
         <LeadingActions>
-          <SwipeAction onClick={() => console.info('swipe action triggered')}>
+          <SwipeAction onClick={()=>getOrderById(order.id)}>
             Actualizar
           </SwipeAction>
         </LeadingActions>
