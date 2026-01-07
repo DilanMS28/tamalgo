@@ -76,7 +76,7 @@ export default function form() {
 
             <input
                 type="submit"
-                value={"Agregar pedido"}
+                value={activeId ? "Guardar Cambio" : "Agregar pedido"}
                 className="disabled:opacity-10 bg-gray-400 hover:bg-gray-500 w-full p-4 font-bold uppercase text-white cursor-pointer rounded"
             />
 
