@@ -57,7 +57,7 @@ export default function OrderDetails({ order }: OrderDetailsProps) {
                         </div>
                     </div>
                     <div className="">
-                        <p className="font-black text-xl">{formatCurrency(totalPay)}</p>
+                        <p className="font-black text-lg">{formatCurrency(totalPay)}</p>
                     </div>
                 </div>
              </SwipeableListItem>
