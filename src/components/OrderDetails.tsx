@@ -12,7 +12,8 @@ type OrderDetailsProps = {
 
 export default function OrderDetails({ order }: OrderDetailsProps) {
 
-    const getOrderById = useOrderStore(state => state.getOrderById)
+    const getOrderById = useOrderStore(state => state.getOrderById);
+    const deleteOrder = useOrderStore(state => state.deleteOrder);
 
     const totalPay = useMemo(() => (order.amount + order.amountSpicy) * 1200, [order]);
 
@@ -28,7 +29,7 @@ export default function OrderDetails({ order }: OrderDetailsProps) {
         <TrailingActions>
           <SwipeAction
             destructive={true}
-            onClick={() => console.info('swipe action triggered')}
+            onClick={() => deleteOrder(order.id)}
           >
             Eliminar
           </SwipeAction>

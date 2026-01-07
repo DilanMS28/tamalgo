@@ -9,6 +9,7 @@ type OrderState = {
   addOrder: (data: DraftOrder) => void;
   getOrderById: (id: Order["id"]) => void;
   updateOrder: (data: DraftOrder) => void;
+  deleteOrder: (id: Order["id"]) => void;
 };
 
 const createOrder = (order: DraftOrder): Order => {
@@ -41,6 +42,12 @@ export const useOrderStore = create<OrderState>()(
             activeId:"",
         }))
     },
+
+    deleteOrder: (id) => {
+        set((state)=> ({
+            orders: state.orders.filter(order => order.id !== id)
+        }))
+    }
 
   }))
 );
