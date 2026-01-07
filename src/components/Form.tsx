@@ -49,8 +49,13 @@ export default function form() {
                     inputMode="numeric"
                     id="amountSpicy"
                     placeholder="Ej. 2"
-                    min={1}
-                    {...register("amountSpicy", { valueAsNumber: true, min: { value: 1, message: "Cantidad mayor a cero" } })}
+                    min={0}
+                    defaultValue={0}
+                    {...register("amountSpicy", { 
+                        valueAsNumber: true, 
+                        min: { value: 0, message: "Cantidad mayor a cero" }, 
+                        setValueAs: value => value === "" || value === undefined ? 0 : value
+                    })}
                     className="border border-slate-300 p-2 rounded-lg" />
             </div>
 
