@@ -5,6 +5,7 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 import OrdersTracker from "./components/OrdersTracker";
 import { useOrderStore } from "./store/store";
 import FilterByName from "./components/FilterByName";
+import Footer from "./components/Footer";
 
 export default function App() {
 
@@ -26,7 +27,7 @@ export default function App() {
         </div>
       </section>
 
-      {orders.length && (
+      {orders.length > 0 && (
         <section className="py-20 px-5">
           <h2 className='font-black text-3xl text-center'>Listado de Ordenes</h2>
           <p className='text-xl mt-2 mb-10 text-center'>Administra los encargos</p>
@@ -36,7 +37,10 @@ export default function App() {
             < OrderList />
           </div>
         </section>
-      )}
+      )
+      }
+
+      <Footer />
     </>
   )
 }
