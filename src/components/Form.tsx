@@ -24,10 +24,10 @@ export default function form() {
     const registerOrder = (data: DraftOrder) => {
         if(activeId){
             updateOrder(data);
-            toast.success("Orden Actualizada Correctamente");
+            toast.info("Orden Actualizada Correctamente");
         }else{
             addOrder(data);
-            toast.success("Orden Agregada Correctamente");
+            toast.info("Orden Agregada Correctamente");
         }
         reset(); //reiniciar el formulario
     }
