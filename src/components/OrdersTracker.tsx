@@ -15,8 +15,8 @@ export default function OrdersTracker() {
 
             <div className="flex items-center justify-between gap-2 mt-5">
                 <OrderDisplay amount={totalAmount} text={"Total"} />
-                <OrderDisplay amount={amount} text={"Piñas"} />
-                <OrderDisplay amount={amountSpicy} text={"Piñas Chile"} />
+                <OrderDisplay amount={amount} text={"Sin Chile"} />
+                <OrderDisplay amount={amountSpicy} text={"Con Chile"} />
             </div>
 
         </div>
