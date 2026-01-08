@@ -1,13 +1,12 @@
 import { create } from "zustand";
 import type { DraftOrder, Order } from "../types";
 import { v4 as uuidv4 } from "uuid";
-import { devtools } from "zustand/middleware";
-
+import { devtools, persist } from "zustand/middleware";
 
 type OrderState = {
   orders: Order[];
   activeId: Order["id"];
-  filterName: string
+  filterName: string;
   addOrder: (data: DraftOrder) => void;
   getOrderById: (id: Order["id"]) => void;
   updateOrder: (data: DraftOrder) => void;
@@ -24,49 +23,61 @@ const createOrder = (order: DraftOrder): Order => {
 };
 
 export const useOrderStore = create<OrderState>()(
-  devtools((set) => ({
-    orders: [],
-    activeId: "",
-    filterName: "",
-    addOrder: (data) => {
-      const newOrder = createOrder(data);
-      set((state) => ({
-        orders: [...state.orders, newOrder],
-      }));
-    },
+  devtools(
+    persist(
+      (set) => ({
+        orders: [],
+        activeId: "",
+        filterName: "",
+        addOrder: (data) => {
+          const newOrder = createOrder(data);
+          set((state) => ({
+            orders: [...state.orders, newOrder],
+          }));
+        },
 
-    getOrderById: (id) => {
-      set(() => ({
-        activeId: id,
-      }));
-    },
+        getOrderById: (id) => {
+          set(() => ({
+            activeId: id,
+          }));
+        },
 
-    updateOrder: (data) => {
-        set((state) => ({
-            orders: state.orders.map((order) => order.id === state.activeId ? {id: state.activeId, ...data} : order),
-            activeId:"",
-        }))
-    },
+        updateOrder: (data) => {
+          set((state) => ({
+            orders: state.orders.map((order) =>
+              order.id === state.activeId
+                ? { id: state.activeId, ...data }
+                : order
+            ),
+            activeId: "",
+          }));
+        },
 
-    deleteOrder: (id) => {
-        set((state)=> ({
-            orders: state.orders.filter(order => order.id !== id)
-        }))
-    },
+        deleteOrder: (id) => {
+          set((state) => ({
+            orders: state.orders.filter((order) => order.id !== id),
+          }));
+        },
 
-    filterByName: (name) => {
-        set(()=>({
-            filterName: name
-        }))
-    },
+        filterByName: (name) => {
+          set(() => ({
+            filterName: name,
+          }));
+        },
 
-    resetOrders: () => {
-        set(()=>({
+        resetOrders: () => {
+          set(() => ({
             orders: [],
             activeId: "",
             filterName: "",
-        }))
-    }
-
-  }))
+          }));
+          useOrderStore.persist.clearStorage()//limpiar el storage
+        },
+      }),
+      {
+        name: "order-storage",
+        partialize: (state) => ({ orders: state.orders }),
+      }
+    )
+  )
 );
