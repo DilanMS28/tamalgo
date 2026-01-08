@@ -6,6 +6,7 @@ import OrdersTracker from "./components/OrdersTracker";
 import { useOrderStore } from "./store/store";
 import FilterByName from "./components/FilterByName";
 import Footer from "./components/Footer";
+import { ToastContainer } from "react-toastify";
 
 export default function App() {
 
@@ -41,6 +42,7 @@ export default function App() {
       }
 
       <Footer />
+      <ToastContainer />
     </>
   )
 }

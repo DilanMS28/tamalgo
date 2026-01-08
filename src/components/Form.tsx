@@ -3,6 +3,7 @@ import type { DraftOrder, Order } from "../types";
 import Error from "./Error";
 import { useOrderStore } from "../store/store";
 import { useEffect } from "react";
+import { toast } from "react-toastify";
 
 export default function form() {
 
@@ -23,8 +24,10 @@ export default function form() {
     const registerOrder = (data: DraftOrder) => {
         if(activeId){
             updateOrder(data);
+            toast.success("Orden Actualizada Correctamente");
         }else{
             addOrder(data);
+            toast.success("Orden Agregada Correctamente");
         }
         reset(); //reiniciar el formulario
     }

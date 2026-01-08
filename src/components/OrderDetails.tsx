@@ -4,6 +4,7 @@ import { formatCurrency } from "../helpers";
 import { LeadingActions, SwipeableList, SwipeableListItem, SwipeAction, TrailingActions } from "react-swipeable-list";
 import 'react-swipeable-list/dist/styles.css';
 import { useOrderStore } from "../store/store";
+import { toast } from "react-toastify";
 
 
 type OrderDetailsProps = {
@@ -29,7 +30,10 @@ export default function OrderDetails({ order }: OrderDetailsProps) {
         <TrailingActions>
           <SwipeAction
             destructive={true}
-            onClick={() => deleteOrder(order.id)}
+            onClick={() => {
+              deleteOrder(order.id)
+              toast.error("Orden Eliminada Correctamente");
+            }}
           >
             Eliminar
           </SwipeAction>
