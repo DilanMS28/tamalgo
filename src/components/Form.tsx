@@ -32,7 +32,7 @@ export default function form() {
     return (
         <div className="bg-white rounded">
         <h2 className="text-3xl font-black text-center pt-5">{activeId ? "Editar Pedido": "Agregar Pedido"}</h2>
-        <form className="p-10 space-y-5 shadow" onSubmit={handleSubmit(registerOrder)}>
+        <form className="p-10 space-y-5" onSubmit={handleSubmit(registerOrder)}>
 
             <div className="grid grid-cols-1 gap-3">
                 <label htmlFor="name" className="font-bold">Nombre:</label>

@@ -3,13 +3,16 @@ import type { DraftOrder, Order } from "../types";
 import { v4 as uuidv4 } from "uuid";
 import { devtools } from "zustand/middleware";
 
+
 type OrderState = {
   orders: Order[];
   activeId: Order["id"];
+  filterName: string
   addOrder: (data: DraftOrder) => void;
   getOrderById: (id: Order["id"]) => void;
   updateOrder: (data: DraftOrder) => void;
   deleteOrder: (id: Order["id"]) => void;
+  filterByName: (name: string) => void;
 };
 
 const createOrder = (order: DraftOrder): Order => {
@@ -23,6 +26,7 @@ export const useOrderStore = create<OrderState>()(
   devtools((set) => ({
     orders: [],
     activeId: "",
+    filterName: "",
     addOrder: (data) => {
       const newOrder = createOrder(data);
       set((state) => ({
@@ -47,7 +51,13 @@ export const useOrderStore = create<OrderState>()(
         set((state)=> ({
             orders: state.orders.filter(order => order.id !== id)
         }))
-    }
+    },
+
+    filterByName: (name) => {
+        set(()=>({
+            filterName: name
+        }))
+    },
 
   }))
 );

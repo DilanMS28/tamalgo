@@ -4,6 +4,7 @@ import OrderList from "./components/OrderList";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import OrdersTracker from "./components/OrdersTracker";
 import { useOrderStore } from "./store/store";
+import FilterByName from "./components/FilterByName";
 
 export default function App() {
 
@@ -27,7 +28,11 @@ export default function App() {
 
       {orders.length && (
         <section className="py-20 px-5">
+          <h2 className='font-black text-3xl text-center'>Listado de Ordenes</h2>
+          <p className='text-xl mt-2 mb-10 text-center'>Administra los encargos</p>
+
           <div className="max-w-4xl mx-auto">
+            <FilterByName />
             < OrderList />
           </div>
         </section>
